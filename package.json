@@ -1,0 +1,75 @@
+{
+  "name": "pdf-converter",
+  "productName": "PDF Converter",
+  "version": "1.0.0",
+  "description": "Convert PDF pages into high-quality images — fully offline desktop app.",
+  "main": "electron/main.js",
+  "type": "module",
+  "author": "PDF Converter",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "electron:dev": "concurrently -k -n VITE,ELECTRON -c blue,magenta \"vite\" \"wait-on tcp:5173 && cross-env NODE_ENV=development electron .\"",
+    "dist": "vite build && electron-builder",
+    "dist:portable": "vite build && electron-builder --win portable"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "lucide-react": "^0.408.0",
+    "pdfjs-dist": "^4.6.82",
+    "jszip": "^3.10.1",
+    "@fontsource-variable/inter": "^5.0.20",
+    "@fontsource/sora": "^5.0.19",
+    "@fontsource/jetbrains-mono": "^5.0.21"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.1",
+    "autoprefixer": "^10.4.19",
+    "concurrently": "^8.2.2",
+    "cross-env": "^7.0.3",
+    "electron": "^31.2.1",
+    "electron-builder": "^24.13.3",
+    "postcss": "^8.4.38",
+    "tailwindcss": "^3.4.4",
+    "vite": "^5.3.1",
+    "wait-on": "^7.2.0"
+  },
+  "build": {
+    "appId": "com.pdfconverter.desktop",
+    "productName": "PDF Converter",
+    "copyright": "Copyright \u00a9 2026",
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "package.json",
+      "!node_modules/**"
+    ],
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "win": {
+      "target": [
+        { "target": "nsis", "arch": ["x64"] },
+        { "target": "portable", "arch": ["x64"] }
+      ],
+      "artifactName": "PDF-Converter-${version}-${target}.${ext}",
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "artifactName": "PDF-Converter-Setup-${version}.exe"
+    },
+    "portable": {
+      "artifactName": "PDF-Converter-Portable-${version}.exe"
+    }
+  }
+}

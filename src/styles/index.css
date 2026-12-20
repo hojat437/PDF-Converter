@@ -1,0 +1,59 @@
+/* فونت‌ها به‌صورت local بارگذاری می‌شوند (نه از Google Fonts CDN)؛
+   چون اپ باید کاملاً آفلاین کار کند و به هیچ سروری وابسته نباشد. */
+@import '@fontsource-variable/inter';
+@import '@fontsource/sora/600.css';
+@import '@fontsource/sora/700.css';
+@import '@fontsource/jetbrains-mono/400.css';
+@import '@fontsource/jetbrains-mono/500.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: 'InterVariable', system-ui, sans-serif;
+  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+}
+
+/* اسکرول‌بار سفارشی و ظریف، متناسب با ظاهر Dark/Premium برنامه */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: #2a2a31;
+  border-radius: 8px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: #3a3a42;
+}
+
+/* Focus ring قابل مشاهده برای ناوبری با کیبورد در تمام برنامه */
+:focus-visible {
+  outline: 2px solid #d98e2b;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
